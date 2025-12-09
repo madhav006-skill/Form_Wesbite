@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Online Application / Registration</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="container">
+    <h1>Application / Registration Form</h1>
+
+    <form id="appForm" method="post" action="process.php" novalidate>
+      <div class="form-grid">
+        <label>
+          First Name
+          <input type="text" name="first_name" required maxlength="50" />
+        </label>
+
+        <label>
+          Last Name
+          <input type="text" name="last_name" required maxlength="50" />
+        </label>
+
+        <label>
+          Email
+          <input type="email" name="email" required />
+        </label>
+
+        <label>
+          Phone
+          <input type="tel" name="phone" pattern="^[0-9+() -]{6,20}$" />
+        </label>
+
+        <label>
+          Date of Birth
+          <input type="date" name="dob" />
+        </label>
+
+        <label>
+          Gender
+          <select name="gender">
+            <option value="">-- Select --</option>
+            <option>Male</option>
+            <option>Female</option>
+            <option>Other</option>
+          </select>
+        </label>
+
+        <label class="full">
+          Address
+          <textarea name="address" rows="3" maxlength="400"></textarea>
+        </label>
+
+        <label>
+          Course / Program
+          <input type="text" name="course" />
+        </label>
+
+        <label>
+          Year / Batch
+          <input type="text" name="batch" />
+        </label>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" id="submitBtn">Submit Application</button>
+        <button type="reset" id="resetBtn" class="secondary">Reset</button>
+      </div>
+
+      <div id="formMessage" role="status" aria-live="polite"></div>
+    </form>
+  </main>
+</body>
+</html>
